@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figür Atölyesi</title>
+<meta name="claude:search" content="Figür boyama workshopu için tatlı, tek sayfalık bir tanıtım sitesi. Sarı-turuncu yumuşak gradient arka planda uçuşan fırçalar, boya tüpleri, damlalar ve küçük figürler fare ve kaydırmayla parallax hareket eder. Hakkımızda, workshop, figürler, galeri, takvim ve yer-zaman bölümleri var.">
+<meta name="description" content="Figür boyama atölyesi: çay, sohbet ve rengarenk küçük figürler.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ========== SVG çizimleri (tek yerde, her yerde <use> ile kullanılır) ========== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Boya fırçası: ucu currentColor -->
+    <symbol id="i-brush" viewBox="0 0 40 200">
+      <path d="M13 70 Q13 66 17 66 H23 Q27 66 27 70 L25 192 Q25 198 20 198 Q15 198 15 192 Z" fill="#D9925E"/>
+      <path d="M17 72 L18 188" stroke="#F2C08F" stroke-width="2.5" stroke-linecap="round"/>
+      <rect x="11" y="44" width="18" height="26" rx="3" fill="#CFC6BD"/>
+      <rect x="11" y="52" width="18" height="3" fill="#B3A89D"/>
+      <rect x="11" y="60" width="18" height="3" fill="#B3A89D"/>
+      <path d="M11 46 C8 26 16 8 20 0 C24 8 32 26 29 46 Z" fill="#7A5240"/>
+      <path d="M12 30 C12 18 17 8 20 0 C23 8 28 18 28 30 C24 34 16 34 12 30 Z" fill="currentColor"/>
+      <path d="M18 8 C16 14 15 20 15 26" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- Boya tüpü -->
+    <symbol id="i-tube" viewBox="0 0 64 150">
+      <rect x="22" y="0" width="20" height="20" rx="4" fill="#6E4A3B"/>
+      <path d="M24 20 H40 L44 30 H20 Z" fill="#CFC6BD"/>
+      <path d="M10 30 H54 Q56 30 56 33 L50 128 H14 L8 33 Q8 30 10 30 Z" fill="#FFF8EE"/>
+      <path d="M11 58 H53 L51 96 H13 Z" fill="currentColor"/>
+      <path d="M18 70 Q32 62 46 70" stroke="#fff" stroke-opacity=".6" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M14 128 H50 L52 146 L46 142 L40 146 L34 142 L28 146 L22 142 L16 146 L12 142 Z" fill="#E7DCCF"/>
+      <path d="M14 36 L13 52" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- Damla -->
+    <symbol id="i-drop" viewBox="0 0 40 52">
+      <path d="M20 0 C20 0 1 23 1 33 A19 18 0 0 0 39 33 C39 23 20 0 20 0 Z" fill="currentColor"/>
+      <ellipse cx="13" cy="32" rx="4" ry="7" fill="#fff" opacity=".45" transform="rotate(20 13 32)"/>
+    </symbol>
+
+    <!-- Boya lekesi -->
+    <symbol id="i-splash" viewBox="0 0 120 120">
+      <path d="M60 18 C72 18 74 30 84 30 C96 28 104 38 100 50 C97 60 108 64 106 76 C103 90 88 88 82 98 C74 108 60 104 52 100 C42 96 28 102 22 90 C16 78 26 70 20 60 C14 48 22 34 34 34 C46 34 48 18 60 18 Z" fill="currentColor"/>
+      <circle cx="108" cy="30" r="6" fill="currentColor"/>
+      <circle cx="14" cy="98" r="5" fill="currentColor"/>
+      <circle cx="96" cy="110" r="4" fill="currentColor"/>
+      <ellipse cx="46" cy="48" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-30 46 48)"/>
+    </symbol>
+
+    <!-- Palet -->
+    <symbol id="i-palette" viewBox="0 0 170 130">
+      <path d="M88 4 C140 4 168 34 166 66 C164 96 140 104 124 100 C108 96 104 110 110 118 C114 126 104 130 92 128 C40 126 4 100 4 64 C4 28 40 4 88 4 Z" fill="#E9B98A"/>
+      <path d="M88 12 C136 12 158 38 156 64 C154 88 136 94 122 90 C104 86 96 104 100 114 C40 112 14 92 14 64 C14 34 46 12 88 12 Z" fill="#F3CFA4"/>
+      <circle cx="46" cy="50" r="12" fill="#F7D66B"/>
+      <circle cx="80" cy="32" r="12" fill="#EE9A62"/>
+      <circle cx="118" cy="38" r="12" fill="#E8807A"/>
+      <circle cx="138" cy="66" r="10" fill="#8FBFA8"/>
+      <circle cx="44" cy="86" r="11" fill="#8DB5D6"/>
+      <circle cx="74" cy="100" r="9" fill="#FFF8EE"/>
+      <ellipse cx="114" cy="112" rx="9" ry="7" fill="#F3CFA4" opacity="0"/>
+    </symbol>
+
+    <!-- Boya kavanozu -->
+    <symbol id="i-jar" viewBox="0 0 80 90">
+      <rect x="14" y="4" width="52" height="16" rx="5" fill="#FFF8EE"/>
+      <rect x="14" y="10" width="52" height="3" fill="#E7DCCF"/>
+      <path d="M10 22 H70 Q74 22 74 26 V78 Q74 88 64 88 H16 Q6 88 6 78 V26 Q6 22 10 22 Z" fill="currentColor"/>
+      <path d="M10 22 H70 Q74 22 74 26 V38 Q56 32 40 38 Q24 44 6 38 V26 Q6 22 10 22 Z" fill="#fff" opacity=".25"/>
+      <path d="M16 34 V72" stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- Parıltı -->
+    <symbol id="i-spark" viewBox="0 0 40 40">
+      <path d="M20 0 C22 14 26 18 40 20 C26 22 22 26 20 40 C18 26 14 22 0 20 C14 18 18 14 20 0 Z" fill="currentColor"/>
+    </symbol>
+
+    <!-- ===== Figürler (gövde rengi currentColor) ===== -->
+    <symbol id="f-bear" viewBox="0 0 140 160">
+      <ellipse cx="70" cy="150" rx="44" ry="7" fill="#000" opacity=".07"/>
+      <ellipse cx="70" cy="112" rx="42" ry="38" fill="currentColor"/>
+      <ellipse cx="70" cy="118" rx="24" ry="22" fill="#FFF4E2"/>
+      <circle cx="34" cy="30" r="15" fill="currentColor"/>
+      <circle cx="106" cy="30" r="15" fill="currentColor"/>
+      <circle cx="34" cy="30" r="7" fill="#F6B5A3"/>
+      <circle cx="106" cy="30" r="7" fill="#F6B5A3"/>
+      <circle cx="70" cy="58" r="40" fill="currentColor"/>
+      <ellipse cx="70" cy="70" rx="15" ry="11" fill="#FFF4E2"/>
+      <ellipse cx="70" cy="65" rx="6" ry="4" fill="#4A2E24"/>
+      <path d="M64 74 Q70 79 76 74" stroke="#4A2E24" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <circle cx="52" cy="52" r="4.5" fill="#4A2E24"/>
+      <circle cx="88" cy="52" r="4.5" fill="#4A2E24"/>
+      <circle cx="53.5" cy="50.5" r="1.5" fill="#fff"/>
+      <circle cx="89.5" cy="50.5" r="1.5" fill="#fff"/>
+      <ellipse cx="42" cy="66" rx="7" ry="4.5" fill="#F29A86" opacity=".6"/>
+      <ellipse cx="98" cy="66" rx="7" ry="4.5" fill="#F29A86" opacity=".6"/>
+      <ellipse cx="38" cy="104" rx="9" ry="14" fill="currentColor" transform="rotate(25 38 104)"/>
+      <ellipse cx="102" cy="104" rx="9" ry="14" fill="currentColor" transform="rotate(-25 102 104)"/>
+    </symbol>
+
+    <symbol id="f-cat" viewBox="0 0 140 160">
+      <ellipse cx="70" cy="150" rx="40" ry="7" fill="#000" opacity=".07"/>
+      <path d="M108 128 C132 124 136 96 122 86" stroke="currentColor" stroke-width="12" fill="none" stroke-linecap="round"/>
+      <path d="M30 148 C26 108 40 86 70 86 C100 86 114 108 110 148 Z" fill="currentColor"/>
+      <path d="M50 148 C50 120 58 108 70 108 C82 108 90 120 90 148 Z" fill="#FFF4E2"/>
+      <path d="M26 64 L30 14 L60 34 Z" fill="currentColor"/>
+      <path d="M114 64 L110 14 L80 34 Z" fill="currentColor"/>
+      <path d="M33 46 L35 26 L50 36 Z" fill="#F6B5A3"/>
+      <path d="M107 46 L105 26 L90 36 Z" fill="#F6B5A3"/>
+      <ellipse cx="70" cy="62" rx="46" ry="36" fill="currentColor"/>
+      <path d="M50 58 Q55 52 60 58" stroke="#4A2E24" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M80 58 Q85 52 90 58" stroke="#4A2E24" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M66 68 L74 68 L70 73 Z" fill="#E8807A"/>
+      <path d="M70 73 Q66 79 61 76 M70 73 Q74 79 79 76" stroke="#4A2E24" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M38 70 H22 M38 76 L24 80 M102 70 H118 M102 76 L116 80" stroke="#4A2E24" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>
+      <ellipse cx="44" cy="74" rx="7" ry="4.5" fill="#F29A86" opacity=".6"/>
+      <ellipse cx="96" cy="74" rx="7" ry="4.5" fill="#F29A86" opacity=".6"/>
+    </symbol>
+
+    <symbol id="f-mush" viewBox="0 0 140 160">
+      <ellipse cx="70" cy="150" rx="38" ry="7" fill="#000" opacity=".07"/>
+      <path d="M44 148 C40 110 46 86 52 76 H88 C94 86 100 110 96 148 Z" fill="#FFF4E2"/>
+      <path d="M8 78 C8 36 36 10 70 10 C104 10 132 36 132 78 C132 86 124 88 70 88 C16 88 8 86 8 78 Z" fill="currentColor"/>
+      <circle cx="42" cy="44" r="9" fill="#FFF4E2"/>
+      <circle cx="76" cy="30" r="7" fill="#FFF4E2"/>
+      <circle cx="104" cy="54" r="10" fill="#FFF4E2"/>
+      <circle cx="64" cy="62" r="5" fill="#FFF4E2"/>
+      <circle cx="24" cy="68" r="5" fill="#FFF4E2"/>
+      <circle cx="60" cy="112" r="4" fill="#4A2E24"/>
+      <circle cx="80" cy="112" r="4" fill="#4A2E24"/>
+      <path d="M64 122 Q70 128 76 122" stroke="#4A2E24" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="52" cy="122" rx="6" ry="4" fill="#F29A86" opacity=".6"/>
+      <ellipse cx="88" cy="122" rx="6" ry="4" fill="#F29A86" opacity=".6"/>
+    </symbol>
+
+    <symbol id="f-duck" viewBox="0 0 140 160">
+      <ellipse cx="70" cy="150" rx="46" ry="7" fill="#000" opacity=".07"/>
+      <path d="M20 112 C20 86 44 76 70 80 C96 76 128 78 128 104 C128 136 100 148 72 148 C40 148 20 136 20 112 Z" fill="currentColor"/>
+      <path d="M120 92 L136 82 L130 100 Z" fill="currentColor"/>
+      <path d="M54 108 C70 100 92 104 98 118 C86 128 64 126 54 108 Z" fill="#fff" opacity=".35"/>
+      <circle cx="58" cy="56" r="34" fill="currentColor"/>
+      <path d="M20 58 C6 56 2 66 8 70 C14 74 26 70 30 66 Z" fill="#EE9A62"/>
+      <circle cx="46" cy="48" r="4.5" fill="#4A2E24"/>
+      <circle cx="47.5" cy="46.5" r="1.5" fill="#fff"/>
+      <ellipse cx="54" cy="66" rx="7" ry="4.5" fill="#F29A86" opacity=".6"/>
+      <path d="M58 22 Q62 10 70 16" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="f-bunny" viewBox="0 0 140 170">
+      <ellipse cx="70" cy="160" rx="40" ry="7" fill="#000" opacity=".07"/>
+      <ellipse cx="50" cy="34" rx="12" ry="32" fill="currentColor" transform="rotate(-10 50 34)"/>
+      <ellipse cx="90" cy="34" rx="12" ry="32" fill="currentColor" transform="rotate(10 90 34)"/>
+      <ellipse cx="50" cy="36" rx="5" ry="22" fill="#F6B5A3" transform="rotate(-10 50 36)"/>
+      <ellipse cx="90" cy="36" rx="5" ry="22" fill="#F6B5A3" transform="rotate(10 90 36)"/>
+      <ellipse cx="70" cy="128" rx="38" ry="32" fill="currentColor"/>
+      <ellipse cx="70" cy="132" rx="20" ry="18" fill="#FFF4E2"/>
+      <circle cx="70" cy="84" r="36" fill="currentColor"/>
+      <circle cx="56" cy="80" r="4.5" fill="#4A2E24"/>
+      <circle cx="84" cy="80" r="4.5" fill="#4A2E24"/>
+      <circle cx="57.5" cy="78.5" r="1.5" fill="#fff"/>
+      <circle cx="85.5" cy="78.5" r="1.5" fill="#fff"/>
+      <ellipse cx="70" cy="92" rx="5" ry="3.5" fill="#E8807A"/>
+      <path d="M70 95 V100 M64 101 Q70 104 76 101" stroke="#4A2E24" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <ellipse cx="46" cy="94" rx="7" ry="4.5" fill="#F29A86" opacity=".6"/>
+      <ellipse cx="94" cy="94" rx="7" ry="4.5" fill="#F29A86" opacity=".6"/>
+    </symbol>
+
+    <symbol id="f-frog" viewBox="0 0 140 150">
+      <ellipse cx="70" cy="140" rx="46" ry="7" fill="#000" opacity=".07"/>
+      <path d="M16 110 C16 70 40 52 70 52 C100 52 124 70 124 110 C124 132 100 140 70 140 C40 140 16 132 16 110 Z" fill="currentColor"/>
+      <ellipse cx="70" cy="114" rx="30" ry="20" fill="#FFF4E2"/>
+      <circle cx="40" cy="52" r="18" fill="currentColor"/>
+      <circle cx="100" cy="52" r="18" fill="currentColor"/>
+      <circle cx="40" cy="50" r="10" fill="#FFF8EE"/>
+      <circle cx="100" cy="50" r="10" fill="#FFF8EE"/>
+      <circle cx="41" cy="51" r="5" fill="#4A2E24"/>
+      <circle cx="101" cy="51" r="5" fill="#4A2E24"/>
+      <path d="M48 84 Q70 98 92 84" stroke="#4A2E24" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="36" cy="84" rx="8" ry="5" fill="#F29A86" opacity=".6"/>
+      <ellipse cx="104" cy="84" rx="8" ry="5" fill="#F29A86" opacity=".6"/>
+    </symbol>
+
+    <symbol id="f-house" viewBox="0 0 140 160">
+      <ellipse cx="70" cy="150" rx="46" ry="7" fill="#000" opacity=".07"/>
+      <rect x="28" y="70" width="84" height="78" rx="8" fill="#FFF4E2"/>
+      <path d="M14 78 L70 20 L126 78 Q128 84 120 84 H20 Q12 84 14 78 Z" fill="currentColor"/>
+      <rect x="92" y="28" width="14" height="30" rx="3" fill="currentColor"/>
+      <path d="M58 148 V116 Q70 104 82 116 V148 Z" fill="#C98258"/>
+      <circle cx="77" cy="132" r="2.5" fill="#FFF4E2"/>
+      <rect x="38" y="94" width="18" height="18" rx="4" fill="#9CC6DA"/>
+      <rect x="86" y="94" width="18" height="18" rx="4" fill="#9CC6DA"/>
+      <path d="M47 94 V112 M38 103 H56 M95 94 V112 M86 103 H104" stroke="#FFF4E2" stroke-width="2"/>
+      <circle cx="30" cy="140" r="8" fill="#8FBFA8"/>
+      <circle cx="112" cy="140" r="8" fill="#8FBFA8"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- Arka plan: yumuşak gradient + süzülen ışık lekeleri -->
+<div class="bg" aria-hidden="true">
+  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span>
+  <div class="grain"></div>
+</div>
+
+<canvas id="trail" aria-hidden="true"></canvas>
+<div id="cursor-brush" aria-hidden="true"><svg viewBox="0 0 40 200"><use href="#i-brush"/></svg></div>
+
+<!-- ========== Menü ========== -->
+<header class="nav">
+  <a href="#top" class="logo" aria-label="Ana sayfa">
+    <svg viewBox="0 0 170 130" class="logo-mark"><use href="#i-palette"/></svg>
+    <span>Figür Atölyesi</span>
+  </a>
+  <button class="menu-btn" aria-label="Menüyü aç" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  <nav id="menu">
+    <a href="#hakkimizda">Hakkımızda</a>
+    <a href="#workshop">Workshop</a>
+    <a href="#figurler">Figürler</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#takvim">Takvim</a>
+    <a href="#yer" class="pill">Yer &amp; zaman</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ========== HERO ========== -->
+<section class="hero" id="hero">
+  <div class="scene" aria-hidden="true">
+    <!-- data-depth: fareye tepki (büyük = daha çok hareket), data-speed: kaydırma parallaksı -->
+    <div class="fly" data-depth="1.6" data-speed=".45" style="--x:8%;--y:14%;--s:64px;--r:-28deg;--d:7s"><i style="color:#E8807A"><svg viewBox="0 0 40 200"><use href="#i-brush"/></svg></i></div>
+    <div class="fly" data-depth="0.8" data-speed=".25" style="--x:80%;--y:10%;--s:90px;--r:18deg;--d:8s"><i style="color:#EE9A62"><svg viewBox="0 0 64 150"><use href="#i-tube"/></svg></i></div>
+    <div class="fly" data-depth="2.2" data-speed=".6" style="--x:86%;--y:56%;--s:150px;--r:-8deg;--d:9s"><i style="color:#F0B24F"><svg viewBox="0 0 140 160"><use href="#f-bear"/></svg></i></div>
+    <div class="fly" data-depth="1.3" data-speed=".35" style="--x:4%;--y:58%;--s:130px;--r:10deg;--d:7.5s"><i style="color:#E8807A"><svg viewBox="0 0 140 160"><use href="#f-mush"/></svg></i></div>
+    <div class="fly" data-depth="0.6" data-speed=".2" style="--x:20%;--y:80%;--s:100px;--r:-14deg;--d:10s"><i><svg viewBox="0 0 170 130"><use href="#i-palette"/></svg></i></div>
+    <div class="fly" data-depth="1.9" data-speed=".5" style="--x:70%;--y:82%;--s:66px;--r:34deg;--d:6s"><i style="color:#8DB5D6"><svg viewBox="0 0 40 200"><use href="#i-brush"/></svg></i></div>
+    <div class="fly" data-depth="2.6" data-speed=".7" style="--x:28%;--y:20%;--s:30px;--r:0deg;--d:5s"><i style="color:#EE9A62"><svg viewBox="0 0 40 52"><use href="#i-drop"/></svg></i></div>
+    <div class="fly" data-depth="2.9" data-speed=".8" style="--x:66%;--y:24%;--s:24px;--r:12deg;--d:5.5s"><i style="color:#F7D66B"><svg viewBox="0 0 40 52"><use href="#i-drop"/></svg></i></div>
+    <div class="fly" data-depth="1.1" data-speed=".3" style="--x:92%;--y:32%;--s:34px;--r:0deg;--d:6.5s"><i style="color:#FFF8EE"><svg viewBox="0 0 40 40"><use href="#i-spark"/></svg></i></div>
+    <div class="fly" data-depth="2.4" data-speed=".55" style="--x:14%;--y:38%;--s:26px;--r:0deg;--d:4.5s"><i style="color:#FFF8EE"><svg viewBox="0 0 40 40"><use href="#i-spark"/></svg></i></div>
+    <div class="fly" data-depth="1.5" data-speed=".4" style="--x:52%;--y:88%;--s:40px;--r:-20deg;--d:6s"><i style="color:#E8807A"><svg viewBox="0 0 40 52"><use href="#i-drop"/></svg></i></div>
+    <div class="fly" data-depth="0.9" data-speed=".28" style="--x:36%;--y:6%;--s:72px;--r:-40deg;--d:8.5s"><i style="color:#8FBFA8"><svg viewBox="0 0 64 150"><use href="#i-tube"/></svg></i></div>
+  </div>
+
+  <div class="hero-in">
+    <p class="kicker reveal">çay · sohbet · boya</p>
+    <h1 class="title" aria-label="Figür Atölyesi"><span class="word">Figür</span> <span class="word">Atölyesi</span></h1>
+    <p class="lead reveal">Minik figürleri seç, fırçanı boyaya bulaştır, kendi renklerinle hayat ver.
+      Hiç boya deneyimi gerekmez, sadece keyif.</p>
+    <div class="cta reveal">
+      <a href="#takvim" class="btn">Takvime bak
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#workshop" class="btn ghost">Nasıl oluyor?</a>
+    </div>
+  </div>
+  <a href="#hakkimizda" class="scroll-hint" aria-label="Aşağı kaydır"><span></span></a>
+</section>
+
+<!-- Kayan bant -->
+<div class="band" aria-hidden="true">
+  <div class="band-track">
+    <span>figür boya</span><svg viewBox="0 0 40 40"><use href="#i-spark"/></svg>
+    <span>çay &amp; kurabiye</span><svg viewBox="0 0 40 40"><use href="#i-spark"/></svg>
+    <span>yeni arkadaşlar</span><svg viewBox="0 0 40 40"><use href="#i-spark"/></svg>
+    <span>bol renk</span><svg viewBox="0 0 40 40"><use href="#i-spark"/></svg>
+    <span>eve götür</span><svg viewBox="0 0 40 40"><use href="#i-spark"/></svg>
+    <span>figür boya</span><svg viewBox="0 0 40 40"><use href="#i-spark"/></svg>
+    <span>çay &amp; kurabiye</span><svg viewBox="0 0 40 40"><use href="#i-spark"/></svg>
+    <span>yeni arkadaşlar</span><svg viewBox="0 0 40 40"><use href="#i-spark"/></svg>
+    <span>bol renk</span><svg viewBox="0 0 40 40"><use href="#i-spark"/></svg>
+    <span>eve götür</span><svg viewBox="0 0 40 40"><use href="#i-spark"/></svg>
+  </div>
+</div>
+
+<!-- ========== HAKKIMIZDA ========== -->
+<section class="sec about" id="hakkimizda">
+  <div class="fly small" data-depth="1.4" data-speed=".3" style="--x:90%;--y:6%;--s:56px;--r:24deg;--d:7s" aria-hidden="true"><i style="color:#F7D66B"><svg viewBox="0 0 40 200"><use href="#i-brush"/></svg></i></div>
+  <div class="fly small" data-depth="2" data-speed=".5" style="--x:2%;--y:80%;--s:70px;--r:0deg;--d:8s" aria-hidden="true"><i style="color:#EE9A62;opacity:.55"><svg viewBox="0 0 120 120"><use href="#i-splash"/></svg></i></div>
+
+  <div class="wrap about-grid">
+    <figure class="photo reveal tilt">
+      <!-- FOTOĞRAF YERİ: kendi fotoğrafınızla değiştirin -->
+      <div class="photo-art">
+        <svg class="pa-splash" viewBox="0 0 120 120" style="color:#F7D66B"><use href="#i-splash"/></svg>
+        <svg class="pa-fig1" viewBox="0 0 140 160" style="color:#EE9A62"><use href="#f-bear"/></svg>
+        <svg class="pa-fig2" viewBox="0 0 140 170" style="color:#FFF8EE"><use href="#f-bunny"/></svg>
+        <svg class="pa-brush" viewBox="0 0 40 200" style="color:#E8807A"><use href="#i-brush"/></svg>
+      </div>
+      <figcaption>Fotoğraf yakında</figcaption>
+    </figure>
+    <div class="about-text">
+      <h2 class="reveal">Hakkımızda</h2>
+      <p class="reveal">Biz küçük şeylerin insanı ne kadar mutlu edebileceğine inanıyoruz. Bir masa, birkaç fırça, rengarenk boyalar ve elinde minicik bir figür: gerisi kendiliğinden geliyor.</p>
+      <p class="reveal">Atölyemizde herkes kendi temposunda boyar. Ne çizim bilgisi ne de “doğru renk” diye bir şey var. Amacımız birkaç saatliğine telefonu bırakıp eller boyalı, kafa rahat vakit geçirmek.</p>
+      <ul class="facts reveal">
+        <li><b>2–3 saat</b><span>bir oturum</span></li>
+        <li><b>8–12 kişi</b><span>küçük gruplar</span></li>
+        <li><b>Her şey dahil</b><span>malzeme ve ikram</span></li>
+      </ul>
+      <p class="note">Örnek metin: kendi hikayenizle değiştireceğiz.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== WORKSHOP ========== -->
+<section class="sec workshop" id="workshop">
+  <div class="fly small" data-depth="1.8" data-speed=".4" style="--x:6%;--y:4%;--s:70px;--r:-16deg;--d:8s" aria-hidden="true"><i style="color:#E8807A"><svg viewBox="0 0 64 150"><use href="#i-tube"/></svg></i></div>
+  <div class="fly small" data-depth="1" data-speed=".25" style="--x:92%;--y:70%;--s:60px;--r:0deg;--d:7s" aria-hidden="true"><i style="color:#8DB5D6"><svg viewBox="0 0 80 90"><use href="#i-jar"/></svg></i></div>
+
+  <div class="wrap">
+    <h2 class="center reveal">Workshop nasıl geçiyor?</h2>
+    <p class="center sub reveal">Geliyorsun, oturuyorsun, boyuyorsun. Hepsi bu kadar basit.</p>
+    <ol class="steps">
+      <li class="step reveal">
+        <div class="step-ic" style="--c:#F7D66B"><svg viewBox="0 0 140 160" style="color:#FFF8EE"><use href="#f-cat"/></svg></div>
+        <h3>Figürünü seç</h3>
+        <p>Masadaki beyaz figürlerden gönlüne göre olanı seç. Ayıcık mı, mantar mı, kurbağa mı?</p>
+      </li>
+      <li class="step reveal">
+        <div class="step-ic" style="--c:#F4B183"><svg viewBox="0 0 170 130"><use href="#i-palette"/></svg></div>
+        <h3>Renklerini karıştır</h3>
+        <p>Paletini hazırla. Biz küçük ipuçları veriyoruz, renk seçimi tamamen senin.</p>
+      </li>
+      <li class="step reveal">
+        <div class="step-ic" style="--c:#F2A97E"><svg class="tall" viewBox="0 0 40 200" style="color:#E8807A"><use href="#i-brush"/></svg></div>
+        <h3>Boya &amp; sohbet et</h3>
+        <p>Çayın yanında, güzel müzik eşliğinde fırçanı konuştur. Acele yok.</p>
+      </li>
+      <li class="step reveal">
+        <div class="step-ic" style="--c:#F7D08A"><svg viewBox="0 0 140 160" style="color:#EE9A62"><use href="#f-bear"/></svg></div>
+        <h3>Evine götür</h3>
+        <p>Vernikle koruyup özenle paketliyoruz. Figürün artık rafında seni bekliyor.</p>
+      </li>
+    </ol>
+    <div class="included reveal">
+      <h3>Atölyeye dahil olanlar</h3>
+      <ul>
+        <li>Boyanmamış figür</li><li>Akrilik boyalar</li><li>Fırçalar &amp; palet</li><li>Önlük</li><li>Çay, kahve &amp; kurabiye</li><li>Hediye paketi</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FİGÜRLER ========== -->
+<section class="sec figures" id="figurler">
+  <div class="wrap">
+    <h2 class="center reveal">Figürler</h2>
+    <p class="center sub reveal">Her ay koleksiyona yeni minikler ekleniyor. Üstüne gel, seninle oynasınlar.</p>
+    <div class="fig-grid" id="figGrid"></div>
+    <p class="note center">Çizimler temsilidir, gerçek figür fotoğraflarıyla değiştirilecek.</p>
+  </div>
+</section>
+
+<!-- ========== GALERİ ========== -->
+<section class="sec gallery" id="galeri">
+  <div class="fly small" data-depth="2.2" data-speed=".55" style="--x:94%;--y:2%;--s:40px;--r:0deg;--d:5s" aria-hidden="true"><i style="color:#FFF8EE"><svg viewBox="0 0 40 40"><use href="#i-spark"/></svg></i></div>
+  <div class="wrap">
+    <div class="gal-head">
+      <div>
+        <h2 class="reveal">Galeri</h2>
+        <p class="sub reveal">Atölyeden kareler ve misafirlerimizin boyadıkları.</p>
+      </div>
+      <div class="gal-nav">
+        <button class="round" id="galPrev" aria-label="Önceki"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="round" id="galNext" aria-label="Sonraki"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div class="gal-track" id="galTrack" tabindex="0" aria-label="Galeri fotoğrafları"></div>
+  <p class="note center">Fotoğraflar geldiğinde bu kareler gerçek fotoğraflarla değişecek.</p>
+</section>
+
+<!-- ========== TAKVİM ========== -->
+<section class="sec calendar" id="takvim">
+  <div class="fly small" data-depth="1.6" data-speed=".35" style="--x:4%;--y:10%;--s:50px;--r:20deg;--d:7s" aria-hidden="true"><i style="color:#EE9A62"><svg viewBox="0 0 40 200"><use href="#i-brush"/></svg></i></div>
+  <div class="fly small" data-depth="2.4" data-speed=".6" style="--x:94%;--y:60%;--s:34px;--r:0deg;--d:5s" aria-hidden="true"><i style="color:#E8807A"><svg viewBox="0 0 40 52"><use href="#i-drop"/></svg></i></div>
+  <div class="wrap">
+    <h2 class="center reveal">Takvim</h2>
+    <p class="center sub reveal">Yaklaşan atölyeler. Yer ayırtmak için Instagram'dan mesaj atman yeterli.</p>
+    <div class="events" id="events"></div>
+    <p class="note center">Tarihler örnektir.</p>
+  </div>
+</section>
+
+<!-- ========== YER & ZAMAN ========== -->
+<section class="sec place" id="yer">
+  <div class="wrap place-grid">
+    <div class="map reveal tilt" aria-label="Harita çizimi">
+      <svg viewBox="0 0 400 300" class="map-art">
+        <rect width="400" height="300" rx="28" fill="#FCEBC7"/>
+        <path d="M0 210 C80 190 120 240 200 220 C280 200 320 160 400 170 V300 H0 Z" fill="#CFE3D2"/>
+        <path d="M-10 110 C90 130 150 70 230 90 C310 110 350 60 410 70" stroke="#FFF8EE" stroke-width="22" fill="none" stroke-linecap="round"/>
+        <path d="M150 -10 C160 80 130 160 170 310" stroke="#FFF8EE" stroke-width="18" fill="none"/>
+        <path d="M300 -10 C290 90 320 200 300 310" stroke="#FFF8EE" stroke-width="14" fill="none"/>
+        <circle cx="70" cy="60" r="22" fill="#F6D28E"/><circle cx="350" cy="250" r="26" fill="#B8D7BE"/><circle cx="90" cy="250" r="16" fill="#B8D7BE"/>
+        <rect x="200" y="150" width="54" height="40" rx="8" fill="#F4C79A"/>
+        <rect x="320" y="110" width="44" height="34" rx="8" fill="#F4C79A"/>
+        <rect x="40" y="150" width="60" height="34" rx="8" fill="#F4C79A"/>
+      </svg>
+      <div class="pin"><svg viewBox="0 0 140 160" style="color:#EE9A62"><use href="#f-house"/></svg></div>
+    </div>
+    <div class="place-text">
+      <h2 class="reveal">Yer &amp; zaman</h2>
+      <dl class="info reveal">
+        <div><dt>Adres</dt><dd>Atölye adresi buraya gelecek<br>Mahalle, İlçe / Şehir</dd></div>
+        <div><dt>Günler</dt><dd>Cumartesi &amp; Pazar</dd></div>
+        <div><dt>Saatler</dt><dd>11:00 – 13:30 &nbsp;·&nbsp; 15:00 – 17:30</dd></div>
+        <div><dt>Ulaşım</dt><dd>Metroya 5 dakika yürüme</dd></div>
+      </dl>
+      <div class="cta reveal">
+        <a href="https://instagram.com/" class="btn" target="_blank" rel="noopener">Instagram'dan yaz</a>
+        <a href="https://maps.google.com/" class="btn ghost" target="_blank" rel="noopener">Yol tarifi</a>
+      </div>
+      <p class="note">Adres, saat ve bağlantılar örnektir.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-figs" aria-hidden="true">
+    <svg viewBox="0 0 140 160" style="color:#F0B24F"><use href="#f-bear"/></svg>
+    <svg viewBox="0 0 140 160" style="color:#E8807A"><use href="#f-mush"/></svg>
+    <svg viewBox="0 0 140 160" style="color:#FFF8EE"><use href="#f-cat"/></svg>
+    <svg viewBox="0 0 140 150" style="color:#8FBFA8"><use href="#f-frog"/></svg>
+    <svg viewBox="0 0 140 160" style="color:#F7D66B"><use href="#f-duck"/></svg>
+  </div>
+  <p class="foot-big">Bir fırça darbesi uzaktasın.</p>
+  <p class="foot-small">© <span id="yr"></span> Figür Atölyesi · <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a></p>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
