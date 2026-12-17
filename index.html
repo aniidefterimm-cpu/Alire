@@ -4,102 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Figür Atölyesi</title>
-<meta name="claude:search" content="Figür boyama workshopu için tatlı, tek sayfalık bir tanıtım sitesi. Sarı-turuncu yumuşak gradient arka planda 3B alçı figürler, boya kavanozları ve fırçalar uçuşur, fare ve kaydırmayla parallax hareket eder; figürlerin üstüne gelince boyanırlar. Hakkımızda, workshop, figürler, galeri, takvim ve yer-zaman bölümleri var.">
-<meta name="description" content="Figür boyama atölyesi: çay, sohbet ve rengarenk küçük figürler.">
+<meta name="claude:search" content="Yetişkinlere yönelik figür boyama atölyesi için sade, editoryal bir tanıtım sitesi. Sıcak sarı-turuncu gradient arka planda 3B baskı görünümlü alçı figürler, boya kavanozları ve fırçalar yavaşça süzülür; fare ve kaydırmayla parallax hareket eder, üzerine gelince renklenir. Hakkımızda, workshop, koleksiyonlar, galeri, takvim ve yer-zaman bölümleri var.">
+<meta name="description" content="Yetişkinler için figür boyama akşamları: bir figür, birkaç fırça ve acelesiz bir akşam.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- ========== SVG çizimleri (tek yerde, her yerde <use> ile kullanılır) ========== -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <!-- Boya fırçası: ucu currentColor -->
-    <symbol id="i-brush" viewBox="0 0 40 200">
-      <path d="M13 70 Q13 66 17 66 H23 Q27 66 27 70 L25 192 Q25 198 20 198 Q15 198 15 192 Z" fill="#D9925E"/>
-      <path d="M17 72 L18 188" stroke="#F2C08F" stroke-width="2.5" stroke-linecap="round"/>
-      <rect x="11" y="44" width="18" height="26" rx="3" fill="#CFC6BD"/>
-      <rect x="11" y="52" width="18" height="3" fill="#B3A89D"/>
-      <rect x="11" y="60" width="18" height="3" fill="#B3A89D"/>
-      <path d="M11 46 C8 26 16 8 20 0 C24 8 32 26 29 46 Z" fill="#7A5240"/>
-      <path d="M12 30 C12 18 17 8 20 0 C23 8 28 18 28 30 C24 34 16 34 12 30 Z" fill="currentColor"/>
-      <path d="M18 8 C16 14 15 20 15 26" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none" stroke-linecap="round"/>
-    </symbol>
-
-    <!-- Boya tüpü -->
-    <symbol id="i-tube" viewBox="0 0 64 150">
-      <rect x="22" y="0" width="20" height="20" rx="4" fill="#6E4A3B"/>
-      <path d="M24 20 H40 L44 30 H20 Z" fill="#CFC6BD"/>
-      <path d="M10 30 H54 Q56 30 56 33 L50 128 H14 L8 33 Q8 30 10 30 Z" fill="#FFF8EE"/>
-      <path d="M11 58 H53 L51 96 H13 Z" fill="currentColor"/>
-      <path d="M18 70 Q32 62 46 70" stroke="#fff" stroke-opacity=".6" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <path d="M14 128 H50 L52 146 L46 142 L40 146 L34 142 L28 146 L22 142 L16 146 L12 142 Z" fill="#E7DCCF"/>
-      <path d="M14 36 L13 52" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-    </symbol>
-
-    <!-- Damla -->
-    <symbol id="i-drop" viewBox="0 0 40 52">
-      <path d="M20 0 C20 0 1 23 1 33 A19 18 0 0 0 39 33 C39 23 20 0 20 0 Z" fill="currentColor"/>
-      <ellipse cx="13" cy="32" rx="4" ry="7" fill="#fff" opacity=".45" transform="rotate(20 13 32)"/>
-    </symbol>
-
-    <!-- Boya lekesi -->
-    <symbol id="i-splash" viewBox="0 0 120 120">
-      <path d="M60 18 C72 18 74 30 84 30 C96 28 104 38 100 50 C97 60 108 64 106 76 C103 90 88 88 82 98 C74 108 60 104 52 100 C42 96 28 102 22 90 C16 78 26 70 20 60 C14 48 22 34 34 34 C46 34 48 18 60 18 Z" fill="currentColor"/>
-      <circle cx="108" cy="30" r="6" fill="currentColor"/>
-      <circle cx="14" cy="98" r="5" fill="currentColor"/>
-      <circle cx="96" cy="110" r="4" fill="currentColor"/>
-      <ellipse cx="46" cy="48" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-30 46 48)"/>
-    </symbol>
-
-    <!-- Palet -->
-    <symbol id="i-palette" viewBox="0 0 170 130">
-      <path d="M88 4 C140 4 168 34 166 66 C164 96 140 104 124 100 C108 96 104 110 110 118 C114 126 104 130 92 128 C40 126 4 100 4 64 C4 28 40 4 88 4 Z" fill="#E9B98A"/>
-      <path d="M88 12 C136 12 158 38 156 64 C154 88 136 94 122 90 C104 86 96 104 100 114 C40 112 14 92 14 64 C14 34 46 12 88 12 Z" fill="#F3CFA4"/>
-      <circle cx="46" cy="50" r="12" fill="#F7D66B"/>
-      <circle cx="80" cy="32" r="12" fill="#EE9A62"/>
-      <circle cx="118" cy="38" r="12" fill="#E8807A"/>
-      <circle cx="138" cy="66" r="10" fill="#8FBFA8"/>
-      <circle cx="44" cy="86" r="11" fill="#8DB5D6"/>
-      <circle cx="74" cy="100" r="9" fill="#FFF8EE"/>
-      <ellipse cx="114" cy="112" rx="9" ry="7" fill="#F3CFA4" opacity="0"/>
-    </symbol>
-
-    <!-- Boya kavanozu -->
-    <symbol id="i-jar" viewBox="0 0 80 90">
-      <rect x="14" y="4" width="52" height="16" rx="5" fill="#FFF8EE"/>
-      <rect x="14" y="10" width="52" height="3" fill="#E7DCCF"/>
-      <path d="M10 22 H70 Q74 22 74 26 V78 Q74 88 64 88 H16 Q6 88 6 78 V26 Q6 22 10 22 Z" fill="currentColor"/>
-      <path d="M10 22 H70 Q74 22 74 26 V38 Q56 32 40 38 Q24 44 6 38 V26 Q6 22 10 22 Z" fill="#fff" opacity=".25"/>
-      <path d="M16 34 V72" stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
-    </symbol>
-
-    <!-- Parıltı -->
-    <symbol id="i-spark" viewBox="0 0 40 40">
-      <path d="M20 0 C22 14 26 18 40 20 C26 22 22 26 20 40 C18 26 14 22 0 20 C14 18 18 14 20 0 Z" fill="currentColor"/>
-    </symbol>
-
-  </defs>
-</svg>
-
-<!-- Arka plan: yumuşak gradient + süzülen ışık lekeleri -->
 <div class="bg" aria-hidden="true">
-  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span>
+  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
   <div class="grain"></div>
 </div>
-
 <canvas id="three" aria-hidden="true"></canvas>
 <canvas id="trail" aria-hidden="true"></canvas>
-<div id="cursor-brush" aria-hidden="true"><svg viewBox="0 0 40 200"><use href="#i-brush"/></svg></div>
 
 <!-- ========== Menü ========== -->
 <header class="nav">
-  <a href="#top" class="logo" aria-label="Ana sayfa">
-    <svg viewBox="0 0 170 130" class="logo-mark"><use href="#i-palette"/></svg>
-    <span>Figür Atölyesi</span>
-  </a>
+  <a href="#top" class="logo">Figür <em>Atölyesi</em></a>
   <button class="menu-btn" aria-label="Menüyü aç" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   <nav id="menu">
     <a href="#hakkimizda">Hakkımızda</a>
@@ -116,94 +39,61 @@
 <!-- ========== HERO ========== -->
 <section class="hero" id="hero">
   <div class="hero-in">
-    <p class="kicker reveal">çay · sohbet · boya</p>
-    <h1 class="title" aria-label="Figür Atölyesi"><span class="word">Figür</span> <span class="word">Atölyesi</span></h1>
-    <p class="lead reveal">Minik figürleri seç, fırçanı boyaya bulaştır, kendi renklerinle hayat ver.
-      Hiç boya deneyimi gerekmez, sadece keyif.</p>
+    <p class="eyebrow reveal">Yetişkinler için figür boyama akşamları</p>
+    <h1 class="title"><span class="line">Figür</span> <span class="line"><em>Atölyesi</em></span></h1>
+    <p class="lead reveal">Bir figür, birkaç fırça ve acelesiz bir akşam. Telefonu bırak, ellerini boyaya bulaştır, kendi renklerini bul.</p>
     <div class="cta reveal">
-      <a href="#takvim" class="btn">Takvime bak
-        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-      <a href="#workshop" class="btn ghost">Nasıl oluyor?</a>
+      <a href="#takvim" class="btn">Takvime bak</a>
+      <a href="#workshop" class="btn ghost">Nasıl geçiyor?</a>
     </div>
-    <p class="hint reveal">Uçuşan figürlerin üstüne gel, boyansınlar.</p>
+    <p class="hint reveal">Süzülen figürlerin üzerine gel, renklensinler.</p>
   </div>
   <a href="#hakkimizda" class="scroll-hint" aria-label="Aşağı kaydır"><span></span></a>
 </section>
 
-<!-- Kayan bant -->
 <div class="band" aria-hidden="true">
   <div class="band-track">
-    <span>figür boya</span><svg viewBox="0 0 40 40"><use href="#i-spark"/></svg>
-    <span>çay &amp; kurabiye</span><svg viewBox="0 0 40 40"><use href="#i-spark"/></svg>
-    <span>yeni arkadaşlar</span><svg viewBox="0 0 40 40"><use href="#i-spark"/></svg>
-    <span>bol renk</span><svg viewBox="0 0 40 40"><use href="#i-spark"/></svg>
-    <span>eve götür</span><svg viewBox="0 0 40 40"><use href="#i-spark"/></svg>
-    <span>figür boya</span><svg viewBox="0 0 40 40"><use href="#i-spark"/></svg>
-    <span>çay &amp; kurabiye</span><svg viewBox="0 0 40 40"><use href="#i-spark"/></svg>
-    <span>yeni arkadaşlar</span><svg viewBox="0 0 40 40"><use href="#i-spark"/></svg>
-    <span>bol renk</span><svg viewBox="0 0 40 40"><use href="#i-spark"/></svg>
-    <span>eve götür</span><svg viewBox="0 0 40 40"><use href="#i-spark"/></svg>
+    <span>figür boyama</span><i></i><span>kahve &amp; sohbet</span><i></i><span>küçük gruplar</span><i></i><span>tüm malzemeler dahil</span><i></i><span>eve götür</span><i></i>
+    <span>figür boyama</span><i></i><span>kahve &amp; sohbet</span><i></i><span>küçük gruplar</span><i></i><span>tüm malzemeler dahil</span><i></i><span>eve götür</span><i></i>
   </div>
 </div>
 
 <!-- ========== HAKKIMIZDA ========== -->
 <section class="sec about" id="hakkimizda">
-
   <div class="wrap about-grid">
-    <figure class="photo reveal tilt">
-      <div class="photo-art">
-        <img src="img/spongebob-masa.jpg" alt="Masada boyanmayı bekleyen beyaz figürler ve boya kavanozları" loading="lazy">
-      </div>
-      <figcaption>Boyanmayı bekleyenler</figcaption>
+    <figure class="arch reveal">
+      <img src="img/spongebob-masa.jpg" alt="Masada boyanmayı bekleyen beyaz figürler ve boya kavanozları" loading="lazy">
     </figure>
     <div class="about-text">
-      <h2 class="reveal">Hakkımızda</h2>
-      <p class="reveal">Biz küçük şeylerin insanı ne kadar mutlu edebileceğine inanıyoruz. Bir masa, birkaç fırça, rengarenk boyalar ve elinde minicik bir figür: gerisi kendiliğinden geliyor.</p>
-      <p class="reveal">Atölyemizde herkes kendi temposunda boyar. Ne çizim bilgisi ne de “doğru renk” diye bir şey var. Amacımız birkaç saatliğine telefonu bırakıp eller boyalı, kafa rahat vakit geçirmek.</p>
-      <ul class="facts reveal">
-        <li><b>2–3 saat</b><span>bir oturum</span></li>
-        <li><b>8–12 kişi</b><span>küçük gruplar</span></li>
-        <li><b>Her şey dahil</b><span>malzeme ve ikram</span></li>
-      </ul>
-      <p class="note">Örnek metin: kendi hikayenizle değiştireceğiz.</p>
+      <h2 class="reveal">Elle yapılan bir şeyin <em>sakinliği</em></h2>
+      <p class="reveal">Gün boyu ekranlara bakan yetişkinler için küçük bir mola. Masada boyanmayı bekleyen beyaz figürler, kaliteli akrilik boyalar ve iyi bir kahve. Gerisi senin elinde.</p>
+      <p class="reveal">Çizim bilmen gerekmiyor. Atölyede doğru ya da yanlış renk yok; yalnızca ne zaman bittiğine karar veren sen varsın. Kimi yalnız gelip kafasını dinliyor, kimi arkadaşlarıyla bir akşamı farklı geçiriyor.</p>
+      <dl class="facts reveal">
+        <div><dt>2,5 saat</dt><dd>bir oturum</dd></div>
+        <div><dt>8–12 kişi</dt><dd>küçük gruplar</dd></div>
+        <div><dt>18+</dt><dd>yetişkinlere özel</dd></div>
+      </dl>
+      <p class="note">Örnek metin, kendi hikayenizle değiştireceğiz.</p>
     </div>
   </div>
 </section>
 
 <!-- ========== WORKSHOP ========== -->
 <section class="sec workshop" id="workshop">
-
   <div class="wrap">
-    <h2 class="center reveal">Workshop nasıl geçiyor?</h2>
-    <p class="center sub reveal">Geliyorsun, oturuyorsun, boyuyorsun. Hepsi bu kadar basit.</p>
+    <div class="head reveal">
+      <h2>Bir akşam <em>nasıl geçiyor?</em></h2>
+      <p class="sub">Geliyorsun, kahveni alıyorsun, masana oturuyorsun. Gerisi kendiliğinden akıyor.</p>
+    </div>
     <ol class="steps">
-      <li class="step reveal">
-        <div class="step-ic" style="--c:#F7D66B"><img data-snap="owl" alt=""></div>
-        <h3>Figürünü seç</h3>
-        <p>Masadaki beyaz figürlerden gönlüne göre olanı seç. Harry Potter mı, Süngerbob mu, minik bir kaplumbağa mı?</p>
-      </li>
-      <li class="step reveal">
-        <div class="step-ic" style="--c:#F4B183"><img data-snap="set" alt=""></div>
-        <h3>Renklerini karıştır</h3>
-        <p>Paletini hazırla. Biz küçük ipuçları veriyoruz, renk seçimi tamamen senin.</p>
-      </li>
-      <li class="step reveal">
-        <div class="step-ic" style="--c:#F2A97E"><img data-snap="turtle" data-painted="1" alt=""></div>
-        <h3>Boya &amp; sohbet et</h3>
-        <p>Çayın yanında, güzel müzik eşliğinde fırçanı konuştur. Acele yok.</p>
-      </li>
-      <li class="step reveal">
-        <div class="step-ic" style="--c:#F7D08A"><img data-snap="owl" data-painted="1" alt=""></div>
-        <h3>Evine götür</h3>
-        <p>Vernikle koruyup özenle paketliyoruz. Figürün artık rafında seni bekliyor.</p>
-      </li>
+      <li class="step"><img data-snap="owl" alt=""><span class="n">1</span><h3>Figürünü seç</h3><p>Lisanslı karakterlerden doğa figürlerine kadar, masadaki beyaz figürlerden biri senin.</p></li>
+      <li class="step"><img data-snap="set" alt=""><span class="n">2</span><h3>Paletini kur</h3><p>Renkleri karıştırmayı, katman katman boyamayı kısaca gösteriyoruz. Seçimler senin.</p></li>
+      <li class="step"><img data-snap="turtle" data-painted="1" alt=""><span class="n">3</span><h3>Acele etmeden boya</h3><p>İyi bir müzik, sıcak bir içecek ve sohbet. Kimse saat tutmuyor.</p></li>
+      <li class="step"><img data-snap="vase" data-painted="1" alt=""><span class="n">4</span><h3>Evine götür</h3><p>Figürünü vernikleyip özenle paketliyoruz. Bir akşamın hatırası rafında.</p></li>
     </ol>
     <div class="included reveal">
       <h3>Atölyeye dahil olanlar</h3>
-      <ul>
-        <li>Boyanmamış figür</li><li>Akrilik boyalar</li><li>Fırçalar &amp; palet</li><li>Önlük</li><li>Çay, kahve &amp; kurabiye</li><li>Hediye paketi</li>
-      </ul>
+      <ul><li>Boyanmamış figür</li><li>Akrilik boyalar</li><li>Fırçalar ve palet</li><li>Önlük</li><li>Kahve, çay ve ikramlar</li><li>Vernik ve paket</li></ul>
     </div>
   </div>
 </section>
@@ -211,68 +101,66 @@
 <!-- ========== FİGÜRLER ========== -->
 <section class="sec figures" id="figurler">
   <div class="wrap">
-    <h2 class="center reveal">Figürler</h2>
-    <p class="center sub reveal">Lisanslı karakterlerden sevimli hayvanlara, hepsi boyanmayı bekleyen beyaz figürler.</p>
+    <div class="head reveal">
+      <h2>Figürler</h2>
+      <p class="sub">Lisanslı karakter koleksiyonları ve sade doğa figürleri. Hepsi boyanmayı bekleyen beyaz figürler.</p>
+    </div>
     <h3 class="group-title reveal">Lisanslı koleksiyonlar</h3>
     <div class="col-grid" id="colGrid"></div>
-    <h3 class="group-title reveal">Doğa &amp; hayvan figürleri</h3>
-    <p class="center sub reveal">Üstüne gel ya da dokun, boyanmış halini gör.</p>
+    <h3 class="group-title reveal">Doğa koleksiyonu <span>Üzerine gel ya da dokun, boyanmış halini gör.</span></h3>
     <div class="fig-grid" id="figGrid"></div>
-    <p class="note center">Doğa figürlerindeki görseller 3B temsildir; gerçek fotoğraflarla değiştirilecek.</p>
+    <p class="note">Doğa koleksiyonundaki görseller 3B temsildir, gerçek fotoğraflarla değiştirilecek.</p>
   </div>
 </section>
 
 <!-- ========== GALERİ ========== -->
 <section class="sec gallery" id="galeri">
-  <div class="wrap">
-    <div class="gal-head">
-      <div>
-        <h2 class="reveal">Galeri</h2>
-        <p class="sub reveal">Atölyeden kareler ve misafirlerimizin boyadıkları.</p>
-      </div>
-      <div class="gal-nav">
-        <button class="round" id="galPrev" aria-label="Önceki"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <button class="round" id="galNext" aria-label="Sonraki"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      </div>
+  <div class="wrap gal-head">
+    <div class="reveal">
+      <h2>Galeri</h2>
+      <p class="sub">Atölyeden kareler ve boyanmış figürler.</p>
+    </div>
+    <div class="gal-nav">
+      <button class="round" id="galPrev" aria-label="Önceki"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="round" id="galNext" aria-label="Sonraki"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
   </div>
   <div class="gal-track" id="galTrack" tabindex="0" aria-label="Galeri fotoğrafları"></div>
-  <p class="note center">3B kareler temsilidir; yeni fotoğraflar geldikçe değişecek.</p>
+  <p class="note wrap">3B kareler temsilidir, yeni fotoğraflar geldikçe değişecek.</p>
 </section>
 
 <!-- ========== TAKVİM ========== -->
 <section class="sec calendar" id="takvim">
   <div class="wrap">
-    <h2 class="center reveal">Takvim</h2>
-    <p class="center sub reveal">Yaklaşan atölyeler. Yer ayırtmak için Instagram'dan mesaj atman yeterli.</p>
+    <div class="head reveal">
+      <h2>Takvim</h2>
+      <p class="sub">Yaklaşan atölyeler. Yer ayırtmak için Instagram'dan mesaj atman yeterli.</p>
+    </div>
     <div class="events" id="events"></div>
-    <p class="note center">Tarihler örnektir.</p>
+    <p class="note">Tarihler örnektir.</p>
   </div>
 </section>
 
 <!-- ========== YER & ZAMAN ========== -->
 <section class="sec place" id="yer">
   <div class="wrap place-grid">
-    <div class="map reveal tilt" aria-label="Harita çizimi">
+    <div class="map reveal" aria-label="Harita çizimi">
       <svg viewBox="0 0 400 300" class="map-art">
-        <rect width="400" height="300" rx="28" fill="#FCEBC7"/>
-        <path d="M0 210 C80 190 120 240 200 220 C280 200 320 160 400 170 V300 H0 Z" fill="#CFE3D2"/>
-        <path d="M-10 110 C90 130 150 70 230 90 C310 110 350 60 410 70" stroke="#FFF8EE" stroke-width="22" fill="none" stroke-linecap="round"/>
-        <path d="M150 -10 C160 80 130 160 170 310" stroke="#FFF8EE" stroke-width="18" fill="none"/>
-        <path d="M300 -10 C290 90 320 200 300 310" stroke="#FFF8EE" stroke-width="14" fill="none"/>
-        <circle cx="70" cy="60" r="22" fill="#F6D28E"/><circle cx="350" cy="250" r="26" fill="#B8D7BE"/><circle cx="90" cy="250" r="16" fill="#B8D7BE"/>
-        <rect x="200" y="150" width="54" height="40" rx="8" fill="#F4C79A"/>
-        <rect x="320" y="110" width="44" height="34" rx="8" fill="#F4C79A"/>
-        <rect x="40" y="150" width="60" height="34" rx="8" fill="#F4C79A"/>
+        <rect width="400" height="300" fill="#F4E6CC"/>
+        <path d="M0 220 C80 200 120 250 200 230 C280 210 320 170 400 180 V300 H0 Z" fill="#E6D3AE"/>
+        <path d="M-10 110 C90 130 150 70 230 90 C310 110 350 60 410 70" stroke="#FBF5EA" stroke-width="16" fill="none" stroke-linecap="round"/>
+        <path d="M150 -10 C160 80 130 160 170 310" stroke="#FBF5EA" stroke-width="12" fill="none"/>
+        <path d="M300 -10 C290 90 320 200 300 310" stroke="#FBF5EA" stroke-width="9" fill="none"/>
+        <g fill="#EBCB9C"><rect x="200" y="140" width="56" height="40" rx="3"/><rect x="320" y="110" width="44" height="34" rx="3"/><rect x="40" y="150" width="60" height="34" rx="3"/><rect x="60" y="30" width="50" height="40" rx="3"/><rect x="190" y="20" width="70" height="36" rx="3"/></g>
       </svg>
-      <div class="pin"><img data-snap="tree" data-painted="1" alt=""></div>
+      <div class="pin"><span></span><b>Atölye</b></div>
     </div>
     <div class="place-text">
-      <h2 class="reveal">Yer &amp; zaman</h2>
+      <h2 class="reveal">Yer <em>&amp;</em> zaman</h2>
       <dl class="info reveal">
         <div><dt>Adres</dt><dd>Atölye adresi buraya gelecek<br>Mahalle, İlçe / Şehir</dd></div>
-        <div><dt>Günler</dt><dd>Cumartesi &amp; Pazar</dd></div>
-        <div><dt>Saatler</dt><dd>11:00 – 13:30 &nbsp;·&nbsp; 15:00 – 17:30</dd></div>
+        <div><dt>Günler</dt><dd>Perşembe akşamı, Cumartesi ve Pazar</dd></div>
+        <div><dt>Saatler</dt><dd>Hafta içi 19:30 – 22:00<br>Hafta sonu 14:00 – 16:30</dd></div>
         <div><dt>Ulaşım</dt><dd>Metroya 5 dakika yürüme</dd></div>
       </dl>
       <div class="cta reveal">
@@ -287,15 +175,11 @@
 </main>
 
 <footer class="foot">
-  <div class="foot-figs" aria-hidden="true">
-    <img data-snap="bear" data-painted="1" alt="">
-    <img data-snap="mush" data-painted="1" alt="">
-    <img data-snap="turtle" data-painted="1" alt="">
-    <img data-snap="owl" data-painted="1" alt="">
-    <img data-snap="bunny" data-painted="1" alt="">
+  <div class="wrap foot-in">
+    <p class="foot-big">Bir akşamını <em>kendine</em> ayır.</p>
+    <a href="#takvim" class="btn light">Takvime bak</a>
+    <p class="foot-small">© <span id="yr"></span> Figür Atölyesi · <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a></p>
   </div>
-  <p class="foot-big">Bir fırça darbesi uzaktasın.</p>
-  <p class="foot-small">© <span id="yr"></span> Figür Atölyesi · <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a></p>
 </footer>
 
 <script src="main.js"></script>
