@@ -6,9 +6,10 @@ Figür boyama atölyesi için tek sayfalık tanıtım sitesi. Derleme gerektirme
 
 ## Nereden ne değişir
 - **Atölye adı / logo:** `index.html` içinde "Figür Atölyesi" geçen yerler (menü, başlık, footer, `<title>`).
-- **Figürler, galeri, takvim:** `main.js` en üstteki `FIGS`, `GALLERY`, `EVENTS` listeleri.
+- **Koleksiyonlar, doğa figürleri, galeri, takvim:** `main.js` en üstteki `COLLECTIONS`, `CLASSICS`, `GALLERY`, `EVENTS` listeleri. Fotoğraflar `img/` klasöründe.
+- **Uçuşan 3B figürler:** `three-scene.js` (Three.js). `FLY` listesi hangi figürün nerede uçacağını, `PAINTS` boyanmış renklerini belirler.
 - **Instagram linki:** `main.js` içindeki `IG` ve `index.html` içindeki `instagram.com` linkleri.
 - **Adres ve saatler:** `index.html` → "Yer & zaman" bölümü.
 - **Renkler:** `style.css` en üstteki `:root` değişkenleri.
 
-Çizimlerin hepsi `index.html` başındaki SVG kütüphanesinde; fotoğraflar gelince bunların yerine konacak.
+Lisanslı karakterler (Harry Potter, Süngerbob, Stitch, Tom ve Jerry) sitede yalnızca atölyenin kendi ürün fotoğraflarıyla gösterilir; 3B sahnedeki figürler özgün tasarımlardır.
